@@ -1,0 +1,1 @@
+# Child class (Many-to-Many with FitnessClass)
