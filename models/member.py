@@ -38,4 +38,14 @@ class Member(Person):
               "email": self.email,
               "tier":self.tier,
               "booked_class_ids": self._booked_class_ids
-            }                
+            }             
+
+        @classmethod
+        def from_dict(cls, data: dict) -> "Member":
+            return cls(
+                person_id=data["person_id"]
+                name=data["name"]
+                email=data["email"]
+                tier=data["tier"]
+                booked_class_ids=data.get("booked_class_ids", [])
+            )   
