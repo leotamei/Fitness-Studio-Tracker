@@ -18,4 +18,24 @@ class Member(Person):
             if value not in self.VALID_TIERS:
                 raise ValueError(f"Tier must be one of {self.VALID_TIERS}.")
             self._tier = value
-            
+        
+        @property
+        def booked_class_ids(self)-> list[str]:
+            return list (self._booked_class_ids) #returns a copy to protect internal list
+
+        def add_class_id(self, class_id: str):
+            if class_id not in self._booked_class_ids:
+                self._booked_class_ids.append(class_id)
+
+        def remove_class_id(self, class_id: str):
+            if class_id in self._booked_class_ids:
+                self._booked_class_ids.remove(class_id)
+
+        def to_dict(self) -> dict:
+            return{
+              "person_id": self.person_id,
+              "name": self.name,
+              "email": self.email,
+              "tier":self.tier,
+              "booked_class_ids": self._booked_class_ids
+            }                
