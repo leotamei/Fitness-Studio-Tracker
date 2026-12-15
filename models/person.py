@@ -1,5 +1,7 @@
-#Base class representing a person in the gym studio
+#Parent Class
 class Person:
+    """Base class representing a person in the gym studio."""
+
     def __init__(self, person_id: str, name: str, email: str):
         if not person_id or not person_id.strip():
             raise ValueError("Person ID cannot be empty.")
