@@ -9,4 +9,13 @@ class Member(Person):
         self.tier = tier
         self.booked_class_ids = booked_class_ids if booked_class_ids is not None else []
 
-        
+        @property
+        def tier (self) -> str:
+            return self.tier
+
+        @tier.setter
+        def tier(self, value: str):
+            if value not in self.VALID_TIERS:
+                raise ValueError(f"Tier must be one of {self.VALID_TIERS}.")
+            self._tier = value
+            
