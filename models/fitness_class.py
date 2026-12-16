@@ -25,4 +25,19 @@ class FitnessClass:
          @property
          def schedule(self):
             return self.schedule
-         
+
+         @schedule.setter
+         def schedule(self,value):
+            self._schedule = value.strip()
+
+        @property
+        def capacity (self):
+           return self._capacity
+
+        @capacity.setter
+        def capacity(self, value):
+           if value <= 0:
+              raise ValueError("Capacity must be greater than 0")
+           self._capacity = value
+
+        
