@@ -80,4 +80,3 @@ class GymStudio:
             obj = FitnessClass.from_dict(c)
             studio.classes[obj.class_id] = obj
         return studio
-    
