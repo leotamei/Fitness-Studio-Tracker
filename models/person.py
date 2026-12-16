@@ -1,44 +1,33 @@
 #Parent Class
 class Person:
-    """Base class representing a person in the gym studio."""
-
-    def __init__(self, person_id: str, name: str, email: str):
-        if not person_id or not person_id.strip():
-            raise ValueError("Person ID cannot be empty.")
-        self._person_id = person_id.strip()
+    def __init__(self, person_id, name, email):
+        self._person_id = person_id
         self.name = name
         self.email = email
 
     @property
-    def person_id(self) -> str:
+    def person_id(self):
         return self._person_id
 
     @property
-    def name(self) -> str:
+    def name(self):
         return self._name
 
     @name.setter
-    def name(self, value: str) -> None:
-        if not value or not value.strip():
+    def name(self, value):
+        if not value.strip():
             raise ValueError("Name cannot be empty.")
         self._name = value.strip()
 
     @property
-    def email(self) -> str:
+    def email(self):
         return self._email
 
     @email.setter
-    def email(self, value: str) -> None:
-        if not value or "@" not in value or "." not in value.split("@")[-1]:
-            raise ValueError("Please provide a valid email address.")
-        self._email = value.strip().lower()
+    def email(self, value):
+        if "@" not in value:
+            raise ValueError("Invalid email address.")
+        self._email = value.strip()
 
-    def to_dict(self) -> dict:
-        return {
-            "person_id": self._person_id,
-            "name": self._name,
-            "email": self._email,
-        }
-
-    def __str__(self) -> str:
-        return f"[{self._person_id}] {self._name} ({self._email})"
+    def to_dict(self):
+        return {"person_id": self._person_id, "name": self._name, "email": self._email}
