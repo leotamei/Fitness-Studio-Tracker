@@ -59,4 +59,25 @@ class GymStudio:
         fc.enrolled_member_ids.append(member_id)
         member.booked_class_ids.append(class_id)
 
-        
+        # --- Serialization ---
+    def to_dict(self):
+        return {
+            "trainers": [t.to_dict() for t in self.trainers.values()],
+            "members": [m.to_dict() for m in self.members.values()],
+            "classes": [c.to_dict() for c in self.classes.values()],
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        studio = cls()
+        for t in data.get("trainers", []):
+            obj = Trainer.from_dict(t)
+            studio.trainers[obj.person_id] = obj
+        for m in data.get("members", []):
+            obj = Member.from_dict(m)
+            studio.members[obj.person_id] = obj
+        for c in data.get("classes", []):
+            obj = FitnessClass.from_dict(c)
+            studio.classes[obj.class_id] = obj
+        return studio
+    
