@@ -16,5 +16,11 @@ class JsonStorage:
     def load(self):
         if not os.path.exists(self.filepath):
             return GymStudio()
-        with open(self.filepath, "r") as f:
-            return GymStudio.from_dict(json.load(f))
+        try:
+            with open(self.filepath, "r") as f:
+                content = f.read().strip()
+                if not content:
+                    return GymStudio()
+                return GymStudio.from_dict(json.loads(content))
+        except json.JSONDecodeError:
+            return GymStudio()
