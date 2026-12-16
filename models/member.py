@@ -3,72 +3,37 @@ from models.person import Person
 
 
 class Member(Person):
-    """Represents a gym member who can enroll in multiple fitness classes."""
-
-    VALID_TIERS = ("Standard", "VIP")
-
-    def __init__(
-        self,
-        person_id: str,
-        name: str,
-        email: str,
-        tier: str = "Standard",
-        booked_class_ids: list[str] | None = None,
-    ):
+    def __init__(self, person_id, name, email, tier="Standard", booked_class_ids=None):
         super().__init__(person_id, name, email)
         self.tier = tier
-        self._booked_class_ids: list[str] = (
-            list(booked_class_ids) if booked_class_ids is not None else []
-        )
+        self._booked_class_ids = booked_class_ids or []
 
     @property
-    def tier(self) -> str:
+    def tier(self):
         return self._tier
 
     @tier.setter
-    def tier(self, value: str) -> None:
-        if not value:
-            raise ValueError("Membership tier cannot be empty.")
-        formatted = value.strip()
-        
-        # Match case-insensitively against VALID_TIERS
-        matched = next(
-            (t for t in self.VALID_TIERS if t.lower() == formatted.lower()), None
-        )
-        if not matched:
-            raise ValueError(f"Tier must be one of: {', '.join(self.VALID_TIERS)}.")
-        self._tier = matched
+    def tier(self, value):
+        if value not in ("Standard", "VIP"):
+            raise ValueError("Tier must be 'Standard' or 'VIP'.")
+        self._tier = value
 
     @property
-    def booked_class_ids(self) -> list[str]:
-        return list(self._booked_class_ids)
+    def booked_class_ids(self):
+        return self._booked_class_ids
 
-    def add_class_id(self, class_id: str) -> None:
-        if class_id not in self._booked_class_ids:
-            self._booked_class_ids.append(class_id)
-
-    def remove_class_id(self, class_id: str) -> None:
-        if class_id in self._booked_class_ids:
-            self._booked_class_ids.remove(class_id)
-
-    def to_dict(self) -> dict:
+    def to_dict(self):
         data = super().to_dict()
         data["tier"] = self._tier
-        data["booked_class_ids"] = list(self._booked_class_ids)
+        data["booked_class_ids"] = self._booked_class_ids
         return data
 
     @classmethod
-    def from_dict(cls, data: dict) -> "Member":
+    def from_dict(cls, data):
         return cls(
-            person_id=data["person_id"],
-            name=data["name"],
-            email=data["email"],
-            tier=data.get("tier", "Standard"),
-            booked_class_ids=data.get("booked_class_ids", []),
-        )
-
-    def __str__(self) -> str:
-        return (
-            f"{super().__str__()} | Tier: {self._tier} | "
-            f"Booked Classes: {len(self._booked_class_ids)}"
+            data["person_id"],
+            data["name"],
+            data["email"],
+            data.get("tier", "Standard"),
+            data.get("booked_class_ids", []),
         )
