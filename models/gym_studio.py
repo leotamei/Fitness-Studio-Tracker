@@ -29,4 +29,19 @@ class GymStudio:
         fc = FitnessClass(c_id, title, schedule, capacity, trainer_id)
         self.classes[c_id] = fc
         return fc
-    
+
+    # --- Update & Delete ---
+    def update_member_tier(self, member_id, new_tier):
+        if member_id not in self.members:
+            raise ValueError("Member not found.")
+        self.members[member_id].tier = new_tier
+
+    def delete_member(self, member_id):
+        if member_id not in self.members:
+            raise ValueError("Member not found.")
+        for fc in self.classes.values():
+            if member_id in fc.enrolled_member_ids:
+                fc.enrolled_member_ids.remove(member_id)
+        del self.members[member_id]
+
+        
