@@ -40,4 +40,24 @@ class FitnessClass:
               raise ValueError("Capacity must be greater than 0")
            self._capacity = value
 
-        
+        @property
+        def trainer_id(self):
+           return self._trainer_id
+
+        @property
+        def enrolled_member_ids(self):
+         return self._enrolled_member_ids
+
+        def to_dict(self):
+         return {
+            "class_id": self._class_id,
+            "title": self._title,
+            "schedule": self._schedule,
+            "capacity": self._capacity,
+            "trainer_id": self._trainer_id,
+            "enrolled_member_ids": self._enrolled_member_ids,
+        }   
+
+        @classmethod
+        def from_dicts(cls, data):
+           return 
