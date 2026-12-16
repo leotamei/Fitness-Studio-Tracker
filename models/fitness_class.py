@@ -60,4 +60,11 @@ class FitnessClass:
 
         @classmethod
         def from_dicts(cls, data):
-           return 
+           return cls(
+              data["class_id"],
+              data["title"],
+              data["schedule"],
+              data["capacity"],
+              data["trainer_id"],
+              data.get("enrolled_member_ids",[]),
+           )
