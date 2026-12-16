@@ -44,4 +44,19 @@ class GymStudio:
                 fc.enrolled_member_ids.remove(member_id)
         del self.members[member_id]
 
+        # --- Many-to-Many Booking ---
+    def book_class(self, member_id, class_id):
+        if member_id not in self.members or class_id not in self.classes:
+            raise ValueError("Invalid Member ID or Class ID.")
+        member = self.members[member_id]
+        fc = self.classes[class_id]
+
+        if member_id in fc.enrolled_member_ids:
+            raise ValueError("Member is already booked in this class.")
+        if len(fc.enrolled_member_ids) >= fc.capacity:
+            raise ValueError("Class is full.")
+
+        fc.enrolled_member_ids.append(member_id)
+        member.booked_class_ids.append(class_id)
+
         
