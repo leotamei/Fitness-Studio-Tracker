@@ -2,3 +2,31 @@
 from models.trainer import Trainer
 from models.member import Member
 from models.fitness_class import FitnessClass
+
+class GymStudio:
+    def __init__(self):
+        self.trainers = {}
+        self.members = {}
+        self.classes = {}
+
+        # --- Create ---
+    def add_trainer(self, name, email, specialty):
+        t_id = f"T{len(self.trainers) + 1}"
+        trainer = Trainer(t_id, name, email, specialty)
+        self.trainers[t_id] = trainer
+        return trainer
+
+    def add_member(self, name, email, tier="Standard"):
+        m_id = f"M{len(self.members) + 1}"
+        member = Member(m_id, name, email, tier)
+        self.members[m_id] = member
+        return member
+
+    def create_class(self, title, schedule, capacity, trainer_id):
+        if trainer_id not in self.trainers:
+            raise ValueError("Trainer ID does not exist.")
+        c_id = f"C{len(self.classes) + 1}"
+        fc = FitnessClass(c_id, title, schedule, capacity, trainer_id)
+        self.classes[c_id] = fc
+        return fc
+    
